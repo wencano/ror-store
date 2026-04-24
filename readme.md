@@ -78,11 +78,18 @@ Use the **Ruby version** from [`.ruby-version`](.ruby-version) / [`.tool-version
 
 ```bash
 cd ror-store
-bin/setup --skip-server   # bundle install + db:prepare + clear logs/tmp (no server)
-bin/dev                   # starts Puma (same as bin/rails server in this app)
+make setup    # bundle install + db:prepare + clear logs/tmp (no server)
+make dev      # installs gems if `bundle check` fails, then starts Puma via bin/dev
 ```
 
-One-shot manual steps:
+Manual equivalent (no Make):
+
+```bash
+bin/setup --skip-server
+bin/dev
+```
+
+One-shot:
 
 ```bash
 bundle install
@@ -93,7 +100,8 @@ bin/dev
 If gems are broken after a **Ruby upgrade** (load errors, missing native extensions), reinstall:
 
 ```bash
-bundle install --redownload
+make reinstall   # bundle install --redownload
+# or: bundle install --redownload
 # or: rm -rf vendor/bundle .bundle/config && bundle install
 ```
 
